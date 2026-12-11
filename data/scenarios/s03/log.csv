@@ -1,0 +1,27 @@
+event_id,timestamp,actor,type,ref,sku,qty,amount,payment,note
+evt-0001,2026-12-10T22:01,김도현,shift_start,,,,,,야간 근무 시작
+evt-0002,2026-12-10T22:15,김도현,sale,TX005106,SKU-CIG01,1,4500,cash,
+evt-0003,2026-12-10T22:34,김도현,sale,TX005110,SKU-GIM02,2,2800,card,
+evt-0004,2026-12-10T22:56,김도현,sale,TX005111,SKU-GIM02,2,2800,cash,
+evt-0005,2026-12-10T23:14,김도현,sale,TX005113,SKU-GIM01,1,1300,card,
+evt-0006,2026-12-10T23:35,김도현,sale,TX005115,SKU-DOS01,1,4500,card,
+evt-0007,2026-12-10T23:56,김도현,sale,TX005117,SKU-SNK01,2,3600,card,
+evt-0008,2026-12-11T00:14,김도현,sale,TX005118,SKU-SNK01,1,1800,card,
+evt-0009,2026-12-11T00:34,김도현,sale,TX005125,SKU-WAT01,2,1400,cash,
+evt-0010,2026-12-11T00:52,김도현,sale,TX005130,SKU-WAT01,2,1400,cash,
+evt-0011,2026-12-11T01:14,김도현,sale,TX005134,SKU-COF01,1,1500,card,
+evt-0012,2026-12-11T01:31,김도현,sale,TX005135,SKU-BAN01,1,1700,card,
+evt-0013,2026-12-11T01:52,김도현,sale,TX005138,SKU-GIM02,1,1400,card,
+evt-0014,2026-12-11T02:10,김도현,sale,TX005144,SKU-SNK01,1,1800,card,
+evt-0015,2026-12-11T02:30,김도현,sale,TX005149,SKU-RAM01,2,2200,card,
+evt-0016,2026-12-11T02:53,김도현,sale,TX005155,SKU-CIG01,1,4500,card,
+evt-0017,2026-12-11T03:11,김도현,sale,TX005158,SKU-CIG01,1,4500,card,
+evt-0018,2026-12-11T03:36,김도현,sale,TX005163,SKU-GIM01,1,1300,cash,
+evt-0019,2026-12-11T03:51,김도현,sale,TX005165,SKU-WAT01,2,1400,card,
+evt-0020,2026-12-11T04:15,김도현,sale,TX005169,SKU-BAN01,1,1700,card,
+evt-0021,2026-12-11T04:30,김도현,sale,TX005175,SKU-RAM01,1,1100,cash,
+evt-0022,2026-12-11T00:30,김도현,delivery,PO-8841,SKU-WAT01,24,,,냉장 배송
+evt-0023,2026-12-11T00:00,김도현,temp_log,,,,,,냉장 1번 3.8도 / 2번 4.1도
+evt-0024,2026-12-11T05:58,김도현,signature,,,,,,인수인계 확인
+evt-0025,2026-12-11T05:59,김도현,shift_end,,,,,,근무 종료
+evt-0026,2026-12-11T01:20,김도현,ticket_update,T-1178,,,,,단말 재부팅 완료

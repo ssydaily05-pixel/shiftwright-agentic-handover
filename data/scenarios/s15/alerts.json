@@ -1,0 +1,11 @@
+{
+  "alerts": [
+    {
+      "id": "AL-2210",
+      "at": "2026-12-10T23:30",
+      "severity": "critical",
+      "type": "fridge_temp",
+      "message": "냉장 2번 온도 12.8도 — 식품 폐기 검토"
+    }
+  ]
+}

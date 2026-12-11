@@ -1,0 +1,33 @@
+{
+  "scenario_id": "S25",
+  "title": "경보 피드 장애",
+  "category": "resilience",
+  "description": "경보 피드가 계속 실패해 서킷브레이커가 열린다. 시스템은 데이터 결손을 밝히고 사람에게 넘긴다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 319900,
+  "expected": {
+    "discrepancies": [],
+    "status": "escalated",
+    "writer_attempts": 1
+  },
+  "faults": {
+    "tools": {
+      "read_alerts": 99
+    }
+  }
+}

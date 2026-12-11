@@ -1,0 +1,33 @@
+{
+  "scenario_id": "S24",
+  "title": "티켓 도구가 한 번 실패",
+  "category": "resilience",
+  "description": "티켓 조회가 두 번 실패한 뒤 복구된다. 재시도로 정상 인수인계가 나와야 한다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 308300,
+  "expected": {
+    "discrepancies": [],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {
+    "tools": {
+      "read_tickets": 2
+    }
+  }
+}

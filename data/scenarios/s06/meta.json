@@ -1,0 +1,40 @@
+{
+  "scenario_id": "S06",
+  "title": "이월 장애 미확인",
+  "category": "missing",
+  "description": "이전 근무에서 넘어온 고위험 티켓을 이번 근무가 한 번도 건드리지 않았다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 333000,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "HANDOVER_OMISSION",
+        "target": "T-1165",
+        "severity": "high"
+      },
+      {
+        "kind": "UNRESOLVED_CRITICAL",
+        "target": "T-1165",
+        "severity": "high"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

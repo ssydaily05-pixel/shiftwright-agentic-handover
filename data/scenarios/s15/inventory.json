@@ -1,0 +1,57 @@
+{
+  "skus": {
+    "SKU-GIM01": "삼각김밥 참치마요",
+    "SKU-GIM02": "삼각김밥 전주비빔",
+    "SKU-DOS01": "도시락 불고기",
+    "SKU-WAT01": "생수 500ml",
+    "SKU-COF01": "캔커피",
+    "SKU-ICE01": "아이스크림 바",
+    "SKU-BAN01": "바나나우유",
+    "SKU-CIG01": "담배(대표)",
+    "SKU-RAM01": "컵라면",
+    "SKU-SNK01": "감자칩"
+  },
+  "unit_price": {
+    "SKU-GIM01": 1300,
+    "SKU-GIM02": 1400,
+    "SKU-DOS01": 4500,
+    "SKU-WAT01": 700,
+    "SKU-COF01": 1500,
+    "SKU-ICE01": 1200,
+    "SKU-BAN01": 1700,
+    "SKU-CIG01": 4500,
+    "SKU-RAM01": 1100,
+    "SKU-SNK01": 1800
+  },
+  "opening": {
+    "SKU-GIM01": 40,
+    "SKU-GIM02": 40,
+    "SKU-DOS01": 18,
+    "SKU-WAT01": 48,
+    "SKU-COF01": 36,
+    "SKU-ICE01": 30,
+    "SKU-BAN01": 24,
+    "SKU-CIG01": 60,
+    "SKU-RAM01": 30,
+    "SKU-SNK01": 24
+  },
+  "counted": {
+    "SKU-GIM01": 39,
+    "SKU-GIM02": 40,
+    "SKU-DOS01": 9,
+    "SKU-WAT01": 71,
+    "SKU-COF01": 34,
+    "SKU-ICE01": 26,
+    "SKU-BAN01": 24,
+    "SKU-CIG01": 59,
+    "SKU-RAM01": 28,
+    "SKU-SNK01": 22
+  },
+  "deliveries_expected": [
+    {
+      "po": "PO-8841",
+      "sku": "SKU-WAT01",
+      "qty": 24
+    }
+  ]
+}

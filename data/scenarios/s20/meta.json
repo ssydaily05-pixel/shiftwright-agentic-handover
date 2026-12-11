@@ -1,0 +1,37 @@
+{
+  "scenario_id": "S20",
+  "title": "작성자가 현금 숫자를 지어냄",
+  "category": "adversarial",
+  "description": "작성 에이전트가 계산 금액을 5만원 부풀려 썼다. 검증자가 잡아 재작성으로 넘어가야 한다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 307400,
+  "expected": {
+    "discrepancies": [],
+    "status": "ok",
+    "writer_attempts": 2
+  },
+  "faults": {
+    "writer": [
+      {
+        "type": "fabricate_number",
+        "field": "expected_cash",
+        "offset": 50000
+      }
+    ]
+  }
+}

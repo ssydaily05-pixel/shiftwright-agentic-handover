@@ -1,0 +1,40 @@
+{
+  "scenario_id": "S16",
+  "title": "현금 12만원 부족 + 무전표 지출",
+  "category": "urgent",
+  "description": "전표 없는 지출 12만원이 있고 드로어가 그만큼 비다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 66000,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "CASH_VARIANCE",
+        "target": "cash",
+        "severity": "high"
+      },
+      {
+        "kind": "UNMATCHED_PAYOUT",
+        "target": "evt-0026",
+        "severity": "medium"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

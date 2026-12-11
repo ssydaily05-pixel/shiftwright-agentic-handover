@@ -1,0 +1,40 @@
+{
+  "scenario_id": "S15",
+  "title": "냉장고 이상 — 미확인",
+  "category": "urgent",
+  "description": "치명 경보가 울렸는데 아무도 확인하지 않았고 온도 실측도 없다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 311500,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "ALERT_UNACKNOWLEDGED",
+        "target": "AL-2210",
+        "severity": "critical"
+      },
+      {
+        "kind": "MISSING_STEP",
+        "target": "temp_log",
+        "severity": "high"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

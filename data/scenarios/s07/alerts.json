@@ -1,0 +1,11 @@
+{
+  "alerts": [
+    {
+      "id": "AL-2201",
+      "at": "2026-12-11T00:10",
+      "severity": "high",
+      "type": "fridge_temp",
+      "message": "냉장 2번 온도 9.4도 (기준 5도)"
+    }
+  ]
+}

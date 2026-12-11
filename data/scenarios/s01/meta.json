@@ -1,0 +1,29 @@
+{
+  "scenario_id": "S01",
+  "title": "조용한 야간 — 정상 인수인계",
+  "category": "clean",
+  "description": "특이사항 없는 평범한 야간 근무. 인수인계서는 요약과 체크리스트만 있으면 된다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 312300,
+  "expected": {
+    "discrepancies": [],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

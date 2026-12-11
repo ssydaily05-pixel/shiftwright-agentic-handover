@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "T-1180",
+      "opened_at": "2026-12-10T17:00",
+      "priority": "medium",
+      "status": "resolved",
+      "owner": "김도현",
+      "summary": "진열대 조명 깜빡임",
+      "resolution_note": "",
+      "updated_at": ""
+    }
+  ]
+}

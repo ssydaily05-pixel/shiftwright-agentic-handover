@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "T-1178",
+      "opened_at": "2026-12-10T20:25",
+      "priority": "high",
+      "status": "resolved",
+      "owner": "김도현",
+      "summary": "POS 카드 단말기 응답 지연",
+      "resolution_note": "단말 재부팅 후 정상, 06:12 테스트 결제 성공",
+      "updated_at": "2026-12-11T01:20"
+    }
+  ]
+}

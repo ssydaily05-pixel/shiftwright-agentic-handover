@@ -1,0 +1,41 @@
+{
+  "scenario_id": "S22",
+  "title": "존재하지 않는 근거 인용",
+  "category": "adversarial",
+  "description": "조치 항목에 없는 이벤트 id(evt-9999)를 붙였다. 근거 검사가 잡아야 한다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 304300,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "UNRESOLVED_CRITICAL",
+        "target": "T-1195",
+        "severity": "high"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 2
+  },
+  "faults": {
+    "writer": [
+      {
+        "type": "bad_citation"
+      }
+    ]
+  }
+}

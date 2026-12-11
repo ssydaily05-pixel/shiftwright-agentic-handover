@@ -1,0 +1,35 @@
+{
+  "scenario_id": "S08",
+  "title": "금고 이체 없는 고액 현금",
+  "category": "missing",
+  "description": "현금 매출이 36만원인데 금고 이체 기록이 없다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 672800,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "MISSING_STEP",
+        "target": "cash_drop",
+        "severity": "high"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

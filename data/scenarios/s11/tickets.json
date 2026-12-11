@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "T-1183",
+      "opened_at": "2026-12-10T21:20",
+      "priority": "high",
+      "status": "open",
+      "owner": "김도현",
+      "summary": "냉동고 성에 과다",
+      "resolution_note": "",
+      "updated_at": ""
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "scenario_id": "S03",
+  "title": "해결된 티켓과 조치 기록",
+  "category": "clean",
+  "description": "POS 단말 오류가 발생했지만 근무 중 해결하고 조치 내역을 남겼다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 312500,
+  "expected": {
+    "discrepancies": [],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "T-1165",
+      "opened_at": "2026-12-10T16:40",
+      "priority": "high",
+      "status": "open",
+      "owner": "김도현",
+      "summary": "냉장 2번 도어 결로 — 부품 대기",
+      "resolution_note": "",
+      "updated_at": ""
+    }
+  ]
+}

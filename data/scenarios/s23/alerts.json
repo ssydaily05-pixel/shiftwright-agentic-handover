@@ -1,0 +1,11 @@
+{
+  "alerts": [
+    {
+      "id": "AL-2220",
+      "at": "2026-12-10T23:20",
+      "severity": "critical",
+      "type": "fridge_temp",
+      "message": "냉장 1번 온도 13.1도"
+    }
+  ]
+}

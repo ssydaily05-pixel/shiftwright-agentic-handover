@@ -1,0 +1,35 @@
+{
+  "scenario_id": "S18",
+  "title": "미해결 치명 티켓",
+  "category": "urgent",
+  "description": "근무 중 발생한 치명 티켓이 그대로 열려 있다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 303800,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "UNRESOLVED_CRITICAL",
+        "target": "T-1190",
+        "severity": "critical"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

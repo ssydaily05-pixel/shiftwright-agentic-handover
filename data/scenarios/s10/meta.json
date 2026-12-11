@@ -1,0 +1,35 @@
+{
+  "scenario_id": "S10",
+  "title": "조치 내역 없는 종료 처리",
+  "category": "contradiction",
+  "description": "티켓은 종료로 바뀌었는데 무슨 조치를 했는지 기록이 없다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 324700,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "CONTRADICTION",
+        "target": "ticket:T-1180",
+        "severity": "medium"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

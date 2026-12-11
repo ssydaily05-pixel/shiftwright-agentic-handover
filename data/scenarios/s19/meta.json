@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S19",
+  "title": "여러 건이 겹친 밤",
+  "category": "urgent",
+  "description": "무전표 지출, 현금 차액, 이월 건 미확인이 함께 발생했다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 218800,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "CASH_VARIANCE",
+        "target": "cash",
+        "severity": "medium"
+      },
+      {
+        "kind": "HANDOVER_OMISSION",
+        "target": "T-1170",
+        "severity": "medium"
+      },
+      {
+        "kind": "UNMATCHED_PAYOUT",
+        "target": "evt-0028",
+        "severity": "medium"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

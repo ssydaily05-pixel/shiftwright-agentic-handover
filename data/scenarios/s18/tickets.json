@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "T-1190",
+      "opened_at": "2026-12-10T21:30",
+      "priority": "critical",
+      "status": "open",
+      "owner": "김도현",
+      "summary": "계산대 하부 누수 — 안전 위험",
+      "resolution_note": "",
+      "updated_at": ""
+    }
+  ]
+}

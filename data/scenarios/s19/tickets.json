@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "T-1170",
+      "opened_at": "2026-12-10T15:20",
+      "priority": "medium",
+      "status": "open",
+      "owner": "김도현",
+      "summary": "창고 정리 미완",
+      "resolution_note": "",
+      "updated_at": ""
+    }
+  ]
+}

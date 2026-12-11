@@ -1,0 +1,14 @@
+{
+  "tickets": [
+    {
+      "id": "T-1195",
+      "opened_at": "2026-12-10T22:30",
+      "priority": "high",
+      "status": "open",
+      "owner": "김도현",
+      "summary": "카드 단말기 먹통",
+      "resolution_note": "",
+      "updated_at": ""
+    }
+  ]
+}

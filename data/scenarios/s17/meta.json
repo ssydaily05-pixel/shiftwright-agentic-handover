@@ -1,0 +1,35 @@
+{
+  "scenario_id": "S17",
+  "title": "캔커피 12개 부족",
+  "category": "urgent",
+  "description": "판매·입고 기록상 12개가 더 있어야 하는데 실사에 없다.",
+  "site": {
+    "id": "GS-0412",
+    "name": "GS25 부산대점"
+  },
+  "shift": {
+    "id": "N-20261210",
+    "date": "2026-12-10",
+    "window": {
+      "start": "2026-12-10T22:00",
+      "end": "2026-12-11T06:00"
+    },
+    "operator": "김도현",
+    "incoming": "박서연"
+  },
+  "previous_shift": "E-20261210",
+  "opening_cash": 300000,
+  "counted_cash": 326700,
+  "expected": {
+    "discrepancies": [
+      {
+        "kind": "STOCK_VARIANCE",
+        "target": "SKU-COF01",
+        "severity": "high"
+      }
+    ],
+    "status": "ok",
+    "writer_attempts": 1
+  },
+  "faults": {}
+}

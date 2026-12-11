@@ -1,0 +1,11 @@
+{
+  "alerts": [
+    {
+      "id": "AL-2215",
+      "at": "2026-12-10T23:40",
+      "severity": "critical",
+      "type": "door_open",
+      "message": "창고 도어 30분 열림"
+    }
+  ]
+}
