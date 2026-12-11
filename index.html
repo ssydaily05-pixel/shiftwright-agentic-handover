@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiftwright — 24/7 Multi-Agent Shift Handover</title>
+<meta name="description" content="Shiftwright turns a night shift's logs, tickets and alerts into a verified handover document. Four agents, a deterministic tool layer, and a verifier that recomputes every number.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f1720'/><path d='M8 22h16M8 16h10M8 10h16' stroke='%2338e1c4' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true" class="mark"><rect width="32" height="32" rx="7" fill="#0f1720"/><path d="M8 22h16M8 16h10M8 10h16" stroke="#38e1c4" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div>
+      <h1>Shiftwright</h1>
+      <p>24/7 Multi-Agent Shift Handover</p>
+    </div>
+  </div>
+  <div class="stats" id="headline-stats" aria-label="evaluation summary"></div>
+  <nav class="topnav">
+    <a href="#how">작동 방식 · How it works</a>
+    <a href="#eval">평가 · Evaluation</a>
+    <a href="https://github.com/ssydaily05-pixel/shiftwright-agentic-handover" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<section class="lede">
+  <p class="ko">야간조가 남긴 교대 로그·티켓·경보를 읽고 <strong>숫자를 다시 계산해 검증한</strong> 인수인계서를 만듭니다. 작성자가 지어낸 숫자는 검증자가 잡아내고, 두 번 실패하면 사람에게 넘깁니다.</p>
+  <p class="en">Shiftwright reads a night shift's log, tickets and alerts, then writes a handover document whose every number is recomputed from source rows. Fabricated figures are caught before a human reads them; two failures escalate.</p>
+</section>
+
+<main class="app">
+  <aside class="sidebar">
+    <div class="side-head">
+      <h2>시나리오 <span class="muted">Scenarios</span></h2>
+      <label class="toggle"><input type="checkbox" id="truth-toggle"> 정답 표시</label>
+    </div>
+    <div class="filters" id="filters"></div>
+    <ul class="scenarios" id="scenario-list"></ul>
+    <p class="side-note" id="side-note"></p>
+  </aside>
+
+  <section class="workspace">
+    <div class="toolbar">
+      <div class="sc-head">
+        <div class="sc-id" id="sc-id"></div>
+        <h2 id="sc-title">시나리오를 선택하세요</h2>
+        <p id="sc-desc"></p>
+      </div>
+      <div class="controls">
+        <button id="btn-run" class="primary" type="button">▶ 시나리오 실행</button>
+        <button id="btn-recorded" type="button" title="파이썬 엔진이 실제로 만든 트레이스를 재생합니다">기록된 트레이스</button>
+        <label class="speed" for="speed">속도
+          <input type="range" id="speed" min="0" max="3" step="1" value="2" aria-label="실행 속도">
+        </label>
+      </div>
+    </div>
+
+    <div class="pipeline" id="pipeline" aria-label="에이전트 파이프라인"></div>
+
+    <div class="runbar" id="runbar">
+      <span class="runbar-status" id="runbar-status">대기 중</span>
+      <span class="runbar-engine" id="runbar-engine"></span>
+      <span class="runbar-metrics" id="runbar-metrics"></span>
+    </div>
+
+    <div class="timeline" id="timeline" aria-label="실행 트레이스"></div>
+
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="handover" class="active" aria-selected="true">인수인계서 <span class="muted">Handover</span></button>
+      <button role="tab" data-tab="findings" aria-selected="false">불일치 <span class="pill" id="c-findings">0</span></button>
+      <button role="tab" data-tab="verification" aria-selected="false">검증 <span class="pill" id="c-claims">0</span></button>
+      <button role="tab" data-tab="log" aria-selected="false">원본 로그</button>
+      <button role="tab" data-tab="raw" aria-selected="false">트레이스 JSON</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </section>
+</main>
+
+<section class="how" id="how">
+  <h2>작동 방식 <span class="muted">How it works</span></h2>
+  <div class="how-grid">
+    <figure>
+      <svg viewBox="0 0 760 300" class="diagram" role="img" aria-label="Shiftwright architecture: collector, detector, writer, verifier, orchestrator, tool layer, human gate">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#5e7184"/>
+          </marker>
+        </defs>
+        <rect x="16" y="20" width="150" height="64" rx="10" class="box src"/>
+        <text x="91" y="46" class="t">아티팩트 <tspan class="s">inputs</tspan></text>
+        <text x="91" y="66" class="s">log · tickets · alerts</text>
+        <line x1="166" y1="52" x2="206" y2="52" class="link" marker-end="url(#arrow)"/>
+
+        <rect x="206" y="20" width="150" height="64" rx="10" class="box"/>
+        <text x="281" y="46" class="t">Collector</text>
+        <text x="281" y="66" class="s">정규화·검증</text>
+        <line x1="356" y1="52" x2="396" y2="52" class="link" marker-end="url(#arrow)"/>
+
+        <rect x="396" y="20" width="150" height="64" rx="10" class="box"/>
+        <text x="471" y="46" class="t">Detector</text>
+        <text x="471" y="66" class="s">규칙 15종</text>
+        <line x1="546" y1="52" x2="586" y2="52" class="link" marker-end="url(#arrow)"/>
+
+        <rect x="586" y="20" width="150" height="64" rx="10" class="box"/>
+        <text x="661" y="46" class="t">Writer</text>
+        <text x="661" y="66" class="s">구조화 인수인계서</text>
+
+        <rect x="586" y="132" width="150" height="64" rx="10" class="box verify"/>
+        <text x="661" y="158" class="t">Verifier</text>
+        <text x="661" y="178" class="s">재계산·근거·커버리지</text>
+        <line x1="661" y1="84" x2="661" y2="132" class="link" marker-end="url(#arrow)"/>
+        <path d="M 586 164 L 546 164 L 546 52" class="link" marker-end="url(#arrow)"/>
+        <text x="548" y="112" class="s" text-anchor="start">재작성 1회</text>
+
+        <rect x="206" y="132" width="330" height="64" rx="10" class="box tool"/>
+        <text x="371" y="158" class="t">Tool layer <tspan class="s">예산 · 재시도 · 서킷브레이커 · 감사 로그</tspan></text>
+        <text x="371" y="178" class="s">reconcile_cash · reconcile_stock · scan_tickets · detect_discrepancies …</text>
+        <line x1="396" y1="196" x2="396" y2="164" class="link dashed"/>
+        <line x1="281" y1="84" x2="281" y2="132" class="link dashed" marker-end="url(#arrow)"/>
+
+        <rect x="16" y="132" width="150" height="64" rx="10" class="box human"/>
+        <text x="91" y="158" class="t">Human gate</text>
+        <text x="91" y="178" class="s">2회 실패 시 이관</text>
+        <line x1="206" y1="164" x2="166" y2="164" class="link" marker-end="url(#arrow)"/>
+
+        <rect x="16" y="228" width="720" height="52" rx="10" class="box trace"/>
+        <text x="376" y="250" class="t" text-anchor="middle">Trace <tspan class="s">모든 단계·툴 호출·판정을 기록 — 이 페이지가 그 트레이스를 읽습니다</tspan></text>
+        <text x="376" y="270" class="s" text-anchor="middle">orchestrator: routing · retries · budgets · circuit breaker · refusal on missing input</text>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><b>수집</b> — CSV 로그 10컬럼을 검증하고 판독 실패 행은 버리지 않고 기록합니다. 아티팩트가 없으면 추측하지 않고 <em>거절</em>합니다.</li>
+      <li><b>탐지</b> — 현금·재고 대사, 이월 티켓, 경보 확인, 중복 거래, 시각 이상 등 15개 규칙을 결정론적으로 실행합니다.</li>
+      <li><b>작성</b> — 사실만 인용해 구조화 문서를 만듭니다. 모든 숫자에는 근거 id가 붙습니다.</li>
+      <li><b>검증</b> — 툴 레이어로 숫자를 <em>다시 계산</em>해 문장과 대조하고, 고위험 항목 누락·가짜 근거·확인 불가 수치를 잡습니다.</li>
+      <li><b>오케스트레이션</b> — 실패 시 1회 재작성, 두 번째 실패나 데이터 결손이면 사람에게 이관하고 문서를 <em>미검증</em>으로 표시합니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="eval" id="eval">
+  <h2>평가 <span class="muted">Evaluation</span></h2>
+  <p class="eval-note" id="eval-note"></p>
+  <div class="eval-grid" id="eval-grid"></div>
+  <div class="eval-table" id="eval-table"></div>
+</section>
+
+<footer>
+  <p>Shiftwright · MIT License · <span id="build-stamp"></span></p>
+  <p class="muted">데모의 “시나리오 실행”은 <code>docs/engine.js</code>(파이썬 엔진의 포팅)로 브라우저에서 직접 계산합니다. “기록된 트레이스”는 파이썬 엔진이 만든 실제 실행 기록입니다. 두 엔진의 결과 일치는 <code>tests/test_js_parity.py</code>가 검사합니다.</p>
+</footer>
+
+<script src="data/scenarios.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
