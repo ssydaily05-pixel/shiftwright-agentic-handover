@@ -63,7 +63,12 @@ def cmd_export(args: argparse.Namespace) -> None:
 
 
 def cmd_eval(_: argparse.Namespace) -> None:
-    runpy.run_path(str(ROOT / "eval" / "run_eval.py"), run_name="__main__")
+    saved = sys.argv[:]
+    sys.argv = ["run_eval.py"]
+    try:
+        runpy.run_path(str(ROOT / "eval" / "run_eval.py"), run_name="__main__")
+    finally:
+        sys.argv = saved
 
 
 def cmd_serve(args: argparse.Namespace) -> None:

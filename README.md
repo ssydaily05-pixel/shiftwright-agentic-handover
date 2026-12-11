@@ -53,7 +53,7 @@ python3 -m shiftwright list                      # 26 scenarios
 python3 -m shiftwright run data/scenarios/s16    # one run, human-readable
 python3 -m shiftwright run data/scenarios/s20 --json   # full trace as JSON
 python3 -m shiftwright eval                      # precision/recall/cost → eval/report.md
-python3 -m unittest discover -s tests -t tests   # 55 tests (needs PYTHONPATH=.)
+python3 -m unittest discover -s tests -t tests   # 55 tests
 python3 -m shiftwright export --out docs         # rebuild the static demo dataset
 ```
 

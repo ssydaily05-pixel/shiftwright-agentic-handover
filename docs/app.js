@@ -378,6 +378,13 @@
   // -------------------------------------------------------- verification
   function renderVerification(result) {
     var verification = result.verification || {};
+    var history = result.verifications || (verification.verdict ? [verification] : []);
+    var caught = [];
+    history.slice(0, -1).forEach(function (attemptResult, index) {
+      (attemptResult.claims || []).forEach(function (claim) {
+        if (claim.status === 'fail') caught.push({ attempt: index + 1, claim: claim });
+      });
+    });
     var claims = verification.claims || [];
     var fails = claims.filter(function (c) { return c.status === 'fail'; });
     var downgraded = claims.filter(function (c) { return c.status === 'downgraded'; });
@@ -400,6 +407,15 @@
         '<code class="k">' + esc(claim.subject) + '</code> — ' + esc(claim.reason) + '</span></div>';
     }).join('');
 
+    var caughtBlock = caught.length
+      ? '<h4 style="margin:16px 0 6px;font-size:12px;color:var(--bad)">1차 검증에서 잡힌 주장 ' + caught.length +
+        '건 — 사람이 읽기 전에 반려됨</h4>' +
+        caught.map(function (item) {
+          return '<div class="claim fail"><span class="cid">R' + item.attempt + '</span><span class="kind">' + esc(item.claim.kind) + '</span>' +
+            '<span><code class="k">' + esc(item.claim.subject) + '</code> — ' + esc(item.claim.reason) + '</span></div>';
+        }).join('')
+      : '';
+
     var failedBlock = fails.length
       ? '<h4 style="margin:14px 0 6px;font-size:12px;color:var(--bad)">검증 실패 — 재작성 또는 이관 사유</h4>' +
         fails.map(function (claim) {
@@ -408,7 +424,7 @@
         }).join('')
       : '';
 
-    return kpis + failedBlock +
+    return kpis + caughtBlock + failedBlock +
       '<h4 style="margin:16px 0 6px;font-size:12px;color:var(--dim)">주장 ' + claims.length + '건</h4>' + rows +
       '<p class="hint">검증자는 작성자의 숫자를 신뢰하지 않고 툴 레이어로 같은 값을 다시 계산합니다. 데이터가 없으면 “확인 불가”로 내리고, 근거 id가 없거나 수치가 다르면 실패로 처리합니다.</p>';
   }

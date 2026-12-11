@@ -142,6 +142,7 @@ class Orchestrator:
         verifier = VerifierAgent()
         handover: dict[str, Any] = {}
         verification = None
+        verifications: list[dict[str, Any]] = []
         attempt = 1
         while attempt <= self.max_writer_attempts:
             phase = time.perf_counter()
@@ -185,6 +186,7 @@ class Orchestrator:
                 detail="수치 재계산·근거·누락 검증",
             )
             verification = verifier.run(ctx, handover, runtime, attempt=attempt)
+            verifications.append(verification.to_dict())
             fails = verification.failures
             step["detail"] = (
                 f"주장 {len(verification.claims)}건 중 실패 {len(fails)}건 · 판정 {verification.verdict}"
@@ -211,6 +213,7 @@ class Orchestrator:
         handover["verification"] = verification.to_dict() if verification else None
         result["handover"] = handover
         result["verification"] = verification.to_dict() if verification else None
+        result["verifications"] = verifications
         result["discrepancies"] = [f.to_dict() for f in findings]
         result["integrity"] = ctx.integrity
 

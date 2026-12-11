@@ -804,6 +804,7 @@
     var findings = [];
     var doc = null;
     var verification = null;
+    var verifications = [];
 
     step('orchestrator', 'intake', 'ok', '아티팩트 5종 로드', {});
 
@@ -868,6 +869,7 @@
       t0 = performance.now();
       s = step('verifier', attempt === 1 ? 'verify' : 'reverify', 'ok', '수치 재계산·근거·누락 검증', {});
       verification = verify(ctx, doc, attempt);
+      verifications.push(verification);
       var fails = verification.claims.filter(function (c) { return c.status === 'fail'; });
       s.detail = '주장 ' + verification.claims.length + '건 중 실패 ' + fails.length + '건 · 판정 ' + verification.verdict;
       s.data = { verdict: verification.verdict, failed: fails, coverage: verification.coverage };
@@ -928,6 +930,7 @@
           reason: result.reason,
           handover: doc,
           verification: verification,
+          verifications: verifications,
           discrepancies: findings,
           integrity: ctx ? ctx.integrity : {},
           escalation: result.escalation || null,

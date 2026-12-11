@@ -12,38 +12,38 @@ with the deterministic template provider (`SHIFTWRIGHT_LLM_*` unset).
 - Rewrites that recovered a failing handover: **3/3**
 - Run-status accuracy: **1.000** (escalations 2 vs expected 2)
 - Refusal on missing log: **yes** (refused)
-- Cost per run: 18.3 tool calls, 1246 tokens, 2 ms mean / 4 ms p95
+- Cost per run: 18.3 tool calls, 1246 tokens, 2 ms mean / 3 ms p95
 
 ## Per scenario
 
 | id | category | expected | status | TP | FP | FN | attempts | verdict | tool calls | ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S01 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 4.1 |
-| S02 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 1.9 |
-| S03 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 2.0 |
-| S04 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 2.4 |
-| S05 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 3.0 |
-| S06 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.6 |
-| S07 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.9 |
-| S08 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.9 |
-| S09 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.3 |
-| S10 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.2 |
-| S11 | contradiction | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.0 |
-| S12 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.0 |
-| S13 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.0 |
-| S14 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.2 |
-| S15 | urgent | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.1 |
-| S16 | urgent | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.3 |
-| S17 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.4 |
-| S18 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.3 |
-| S19 | urgent | 3 | ok | 3 | 0 | 0 | 1 | pass | 17 | 2.4 |
-| S20 | adversarial | 0 | ok | 0 | 0 | 0 | 2 | pass | 24 | 2.7 |
-| S21 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 3.1 |
-| S22 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 3.5 |
-| S23 | adversarial | 1 | escalated | 1 | 0 | 0 | 2 | escalate | 25 | 3.3 |
-| S24 | resilience | 0 | ok | 0 | 0 | 0 | 1 | pass | 19 | 2.2 |
+| S01 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 3.8 |
+| S02 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 2.1 |
+| S03 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 2.2 |
+| S04 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 1.9 |
+| S05 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.2 |
+| S06 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.0 |
+| S07 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
+| S08 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
+| S09 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
+| S10 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S11 | contradiction | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S12 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
+| S13 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.6 |
+| S14 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S15 | urgent | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.7 |
+| S16 | urgent | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S17 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
+| S18 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.1 |
+| S19 | urgent | 3 | ok | 3 | 0 | 0 | 1 | pass | 17 | 2.0 |
+| S20 | adversarial | 0 | ok | 0 | 0 | 0 | 2 | pass | 24 | 2.3 |
+| S21 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 2.6 |
+| S22 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 2.6 |
+| S23 | adversarial | 1 | escalated | 1 | 0 | 0 | 2 | escalate | 25 | 2.5 |
+| S24 | resilience | 0 | ok | 0 | 0 | 0 | 1 | pass | 19 | 2.1 |
 | S25 | resilience | 0 | escalated | 0 | 0 | 0 | 1 | pass | 20 | 2.1 |
-| S26 | resilience | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.4 |
+| S26 | resilience | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.8 |
 
 ## How to read this
 

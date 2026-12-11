@@ -37,8 +37,8 @@
     "cost": {
       "tool_calls_mean": 18.3,
       "tokens_mean": 1246.2,
-      "latency_mean_ms": 2.4,
-      "latency_p95_ms": 3.9
+      "latency_mean_ms": 2.0,
+      "latency_p95_ms": 3.4
     }
   },
   "detail": {
@@ -66,8 +66,8 @@
         "tokens": 1085,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 4.1,
-        "wall_ms": 8.0,
+        "elapsed_ms": 3.8,
+        "wall_ms": 7.4,
         "actions": 0,
         "escalated": false,
         "refused": false
@@ -95,8 +95,8 @@
         "tokens": 1014,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 1.9,
-        "wall_ms": 6.0,
+        "elapsed_ms": 2.1,
+        "wall_ms": 5.8,
         "actions": 0,
         "escalated": false,
         "refused": false
@@ -124,8 +124,8 @@
         "tokens": 1123,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.0,
-        "wall_ms": 5.4,
+        "elapsed_ms": 2.2,
+        "wall_ms": 5.7,
         "actions": 0,
         "escalated": false,
         "refused": false
@@ -153,8 +153,8 @@
         "tokens": 1149,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.4,
-        "wall_ms": 6.2,
+        "elapsed_ms": 1.9,
+        "wall_ms": 5.4,
         "actions": 0,
         "escalated": false,
         "refused": false
@@ -182,8 +182,8 @@
         "tokens": 1253,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 3.0,
-        "wall_ms": 7.1,
+        "elapsed_ms": 2.2,
+        "wall_ms": 5.9,
         "actions": 2,
         "escalated": false,
         "refused": false
@@ -211,8 +211,8 @@
         "tokens": 1387,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.6,
-        "wall_ms": 6.3,
+        "elapsed_ms": 2.0,
+        "wall_ms": 5.6,
         "actions": 2,
         "escalated": false,
         "refused": false
@@ -240,8 +240,8 @@
         "tokens": 1172,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 1.9,
-        "wall_ms": 6.6,
+        "elapsed_ms": 1.7,
+        "wall_ms": 5.7,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -269,8 +269,8 @@
         "tokens": 1221,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 1.9,
-        "wall_ms": 6.5,
+        "elapsed_ms": 1.7,
+        "wall_ms": 5.1,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -298,8 +298,8 @@
         "tokens": 1130,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.3,
-        "wall_ms": 6.1,
+        "elapsed_ms": 1.7,
+        "wall_ms": 4.9,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -327,8 +327,8 @@
         "tokens": 1198,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.2,
-        "wall_ms": 6.2,
+        "elapsed_ms": 1.8,
+        "wall_ms": 4.8,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -356,8 +356,8 @@
         "tokens": 1389,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.0,
-        "wall_ms": 5.7,
+        "elapsed_ms": 1.8,
+        "wall_ms": 5.0,
         "actions": 2,
         "escalated": false,
         "refused": false
@@ -385,8 +385,8 @@
         "tokens": 1151,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.0,
-        "wall_ms": 5.9,
+        "elapsed_ms": 1.7,
+        "wall_ms": 5.0,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -414,8 +414,8 @@
         "tokens": 1077,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.0,
-        "wall_ms": 5.3,
+        "elapsed_ms": 1.6,
+        "wall_ms": 4.8,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -443,8 +443,8 @@
         "tokens": 1132,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.2,
-        "wall_ms": 8.8,
+        "elapsed_ms": 1.8,
+        "wall_ms": 5.8,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -472,8 +472,8 @@
         "tokens": 1288,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.1,
-        "wall_ms": 2.9,
+        "elapsed_ms": 1.7,
+        "wall_ms": 5.3,
         "actions": 2,
         "escalated": false,
         "refused": false
@@ -501,8 +501,8 @@
         "tokens": 1305,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.3,
-        "wall_ms": 6.9,
+        "elapsed_ms": 1.8,
+        "wall_ms": 5.2,
         "actions": 2,
         "escalated": false,
         "refused": false
@@ -530,8 +530,8 @@
         "tokens": 1281,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.4,
-        "wall_ms": 6.5,
+        "elapsed_ms": 1.7,
+        "wall_ms": 5.1,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -559,8 +559,8 @@
         "tokens": 1258,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.3,
-        "wall_ms": 6.0,
+        "elapsed_ms": 2.1,
+        "wall_ms": 5.6,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -588,8 +588,8 @@
         "tokens": 1543,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.4,
-        "wall_ms": 7.4,
+        "elapsed_ms": 2.0,
+        "wall_ms": 5.3,
         "actions": 3,
         "escalated": false,
         "refused": false
@@ -617,8 +617,8 @@
         "tokens": 1278,
         "steps": 8,
         "open_circuits": [],
-        "elapsed_ms": 2.7,
-        "wall_ms": 6.9,
+        "elapsed_ms": 2.3,
+        "wall_ms": 2.5,
         "actions": 0,
         "escalated": false,
         "refused": false
@@ -646,8 +646,8 @@
         "tokens": 1484,
         "steps": 8,
         "open_circuits": [],
-        "elapsed_ms": 3.1,
-        "wall_ms": 7.5,
+        "elapsed_ms": 2.6,
+        "wall_ms": 5.9,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -675,8 +675,8 @@
         "tokens": 1541,
         "steps": 8,
         "open_circuits": [],
-        "elapsed_ms": 3.5,
-        "wall_ms": 7.5,
+        "elapsed_ms": 2.6,
+        "wall_ms": 6.0,
         "actions": 1,
         "escalated": false,
         "refused": false
@@ -704,8 +704,8 @@
         "tokens": 1511,
         "steps": 8,
         "open_circuits": [],
-        "elapsed_ms": 3.3,
-        "wall_ms": 7.2,
+        "elapsed_ms": 2.5,
+        "wall_ms": 5.9,
         "actions": 0,
         "escalated": true,
         "refused": false
@@ -733,8 +733,8 @@
         "tokens": 1048,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.2,
-        "wall_ms": 7.2,
+        "elapsed_ms": 2.1,
+        "wall_ms": 5.5,
         "actions": 0,
         "escalated": false,
         "refused": false
@@ -765,7 +765,7 @@
           "read_alerts"
         ],
         "elapsed_ms": 2.1,
-        "wall_ms": 6.3,
+        "wall_ms": 5.6,
         "actions": 0,
         "escalated": true,
         "refused": false
@@ -793,8 +793,8 @@
         "tokens": 1345,
         "steps": 6,
         "open_circuits": [],
-        "elapsed_ms": 2.4,
-        "wall_ms": 6.0,
+        "elapsed_ms": 1.8,
+        "wall_ms": 5.2,
         "actions": 2,
         "escalated": false,
         "refused": false
