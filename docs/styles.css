@@ -483,10 +483,27 @@ footer { max-width: 1180px; margin: 30px auto 50px; padding: 18px 26px 0; border
 footer p { margin: 4px 0; }
 
 @media (max-width: 1080px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; gap: 14px; }
   .sidebar { position: static; max-height: none; }
+  .scenarios { max-height: 40vh; overflow: auto; }
   .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .how-grid { grid-template-columns: 1fr; }
   .subcards { grid-template-columns: 1fr; }
-  .stats { width: 100%; order: 3; }
+  .stats { width: 100%; order: 3; gap: 12px; }
+  .tstep { grid-template-columns: 20px 66px minmax(0, 1fr) auto; }
+  .tstep .action { display: none; }
+  .tstep .tools { grid-column: 2 / -1; }
+  .lede { padding: 0 18px; }
+  .app { padding: 0 14px; }
+  .how, .eval, footer { padding: 0 18px; }
+}
+
+@media (max-width: 620px) {
+  .toolbar { padding: 12px 14px 10px; }
+  .controls { width: 100%; }
+  .panel { padding: 12px 12px 18px; }
+  .doc { padding: 16px 14px; }
+  .prev, .doc h3 { font-size: 17px; }
+  .diagram { min-width: 620px; }
+  .how figure { overflow-x: auto; }
 }

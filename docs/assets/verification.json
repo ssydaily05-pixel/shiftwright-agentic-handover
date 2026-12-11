@@ -1,0 +1,14 @@
+{
+  "assets": [
+    "01-run-browser-engine.png",
+    "02-handover-panel.png",
+    "03-findings-panel.png",
+    "04-verification-panel.png",
+    "05-evidence-jump.png",
+    "06-adversarial-rewrite.png",
+    "07-recorded-trace.png",
+    "08-mobile.png",
+    "09-evaluation.png"
+  ],
+  "failures": []
+}

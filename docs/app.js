@@ -300,7 +300,10 @@
         '<td>' + esc(item.priority) + ' · ' + esc(item.status) + '</td><td>' + evidence(item.evidence) + '</td></tr>';
     }).join('');
     var checklist = (doc.checklist && doc.checklist.items || []).map(function (item) {
-      return '<li>' + (item.done ? '✓' : '✗') + ' ' + esc(item.item) + '</li>';
+      var required = item.required !== false;
+      var mark = item.done ? '✓' : (required ? '✗' : '–');
+      var label = item.item + (required ? '' : ' (해당 없음)');
+      return '<li' + (required && !item.done ? ' class="unknown"' : '') + '>' + mark + ' ' + esc(label) + '</li>';
     }).join('');
 
     return '<div class="doc">' +

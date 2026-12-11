@@ -18,8 +18,18 @@ class TraceRecorder:
         self.started_at = datetime.now().isoformat(timespec="seconds")
         self.started = time.perf_counter()
         self.steps: list[dict[str, Any]] = []
-        self._mark = 0
+        self._open: Optional[dict[str, Any]] = None
+        self._open_mark = 0
         self.notes: list[str] = []
+
+    def _close_open(self) -> None:
+        """Attach the tool calls that happened *during* the open step."""
+        if self._open is None:
+            return
+        records: list[ToolRecord] = self.runtime.records[self._open_mark :]
+        self._open["tool_calls"] = [r.to_dict() for r in records]
+        self._open["tokens"] = sum(r.tokens for r in records)
+        self._open = None
 
     def step(
         self,
@@ -29,8 +39,7 @@ class TraceRecorder:
         detail: str = "",
         data: Optional[dict[str, Any]] = None,
     ) -> dict[str, Any]:
-        records: list[ToolRecord] = self.runtime.records[self._mark :]
-        self._mark = len(self.runtime.records)
+        self._close_open()
         step = {
             "seq": len(self.steps) + 1,
             "agent": agent,
@@ -38,17 +47,20 @@ class TraceRecorder:
             "status": status,
             "detail": detail,
             "ms": 0.0,
-            "tokens": sum(r.tokens for r in records),
-            "tool_calls": [r.to_dict() for r in records],
+            "tokens": 0,
+            "tool_calls": [],
             "data": data or {},
         }
         self.steps.append(step)
+        self._open = step
+        self._open_mark = len(self.runtime.records)
         return step
 
     def close_step(self, step: dict[str, Any], started: float) -> None:
         step["ms"] = round((time.perf_counter() - started) * 1000, 1)
 
     def finish(self, result: dict[str, Any]) -> dict[str, Any]:
+        self._close_open()
         elapsed_ms = (time.perf_counter() - self.started) * 1000
         return {
             "run_id": self.run_id,

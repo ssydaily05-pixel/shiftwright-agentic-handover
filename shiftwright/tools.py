@@ -263,13 +263,17 @@ def build_runtime(
     def check_checklist() -> dict[str, Any]:
         ctx = runtime.require_ctx("check_checklist")
         ledger = calc.cash_ledger(ctx)
+        temp_alerts = [a for a in ctx.alerts if a.kind in ("fridge_temp", "temperature")]
         items = [
-            {"item": "cash_count", "done": ledger["counted_cash"] is not None},
-            {"item": "cash_drop", "done": bool(ledger["drop_events"])},
-            {"item": "temp_log", "done": any(e.type == "temp_log" for e in ctx.events)},
-            {"item": "signature", "done": any(e.type == "signature" for e in ctx.events)},
+            {"item": "cash_count", "done": ledger["counted_cash"] is not None, "required": True},
+            {"item": "cash_drop", "done": bool(ledger["drop_events"]),
+             "required": ledger["cash_sales"] >= rules.CASH_DROP_THRESHOLD},
+            {"item": "temp_log", "done": any(e.type == "temp_log" for e in ctx.events),
+             "required": bool(temp_alerts)},
+            {"item": "signature", "done": any(e.type == "signature" for e in ctx.events), "required": True},
         ]
-        return {"items": items, "complete": all(i["done"] for i in items)}
+        missing = [i["item"] for i in items if i["required"] and not i["done"]]
+        return {"items": items, "complete": not missing, "missing": missing}
 
     def detect_discrepancies() -> dict[str, Any]:
         found = rules.detect(runtime.require_ctx("detect_discrepancies"))

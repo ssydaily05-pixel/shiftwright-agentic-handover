@@ -42,7 +42,9 @@ unless a deterministic tool layer can produce it again from raw events.**
 | `data/scenarios/` | 26 synthetic shift nights: 4 clean, 5 missing-data, 5 contradictions, 5 urgent, 4 adversarial, 3 resilience |
 | `eval/` | Evaluation harness → `results.json` + `report.md` |
 | `tests/` | 55 tests: ingestion, maths, 15 rules, verifier properties, orchestrator control flow, JS parity, eval regression |
-| `scripts/` | Scenario generator (baseline + injected faults), PDF builder |
+| `scripts/` | Scenario generator (baseline + injected faults), PDF builder, headless demo verification |
+| `architecture-summary.pdf` | 4-page submission summary (Devpost *Additional info* upload) |
+| `submission.md` | Paste-ready Devpost copy + video shot list |
 
 ## Quickstart
 
@@ -121,10 +123,23 @@ log entirely (refusal probe).
 
 ## Demo
 
+![Shiftwright demo](docs/assets/01-run-browser-engine.png)
+
 The static demo runs the whole pipeline **in the browser** (`docs/engine.js`) — no server, no
 key — and can also replay the trace the Python engine actually produced for the same scenario.
 The run bar always says which engine you are looking at, and `tests/test_js_parity.py` asserts
 that both engines agree on findings, status, verdict and attempt count for all 26 scenarios.
+
+| Handover | Verification | Evaluation |
+|---|---|---|
+| ![](docs/assets/02-handover-panel.png) | ![](docs/assets/04-verification-panel.png) | ![](docs/assets/09-evaluation.png) |
+
+Headless verification of the demo (what produced those screenshots):
+
+```bash
+pip install playwright && python3 -m playwright install chromium
+python3 scripts/verify_demo.py     # 18 checks, screenshots into docs/assets/
+```
 
 Optional HTTP adapter (same engine, for embedding):
 
@@ -160,7 +175,9 @@ curl -s -X POST localhost:8787/api/run -H 'content-type: application/json' -d '{
 
 ## License
 
-MIT — see `LICENSE`. Copyright (c) 2026 ssydaily05-pixel.
+MIT — see `LICENSE`. Copyright (c) 2026 ssydaily05-pixel. The submission summary PDF is built
+from the same facts as this README (`python3 scripts/make_architecture_pdf.py`), so the numbers
+cannot drift.
 
 ---
 

@@ -551,10 +551,11 @@
       }),
       checklist: {
         items: [
-          { item: 'cash_count', done: ledger.counted_cash !== null },
-          { item: 'cash_drop', done: ledger.drop_events.length > 0 },
-          { item: 'temp_log', done: ctx.events.some(function (e) { return e.type === 'temp_log'; }) },
-          { item: 'signature', done: ctx.events.some(function (e) { return e.type === 'signature'; }) }
+          { item: 'cash_count', done: ledger.counted_cash !== null, required: true },
+          { item: 'cash_drop', done: ledger.drop_events.length > 0, required: ledger.cash_sales >= CASH_DROP_THRESHOLD },
+          { item: 'temp_log', done: ctx.events.some(function (e) { return e.type === 'temp_log'; }),
+            required: ctx.alerts.some(function (a) { return a.kind === 'fridge_temp' || a.kind === 'temperature'; }) },
+          { item: 'signature', done: ctx.events.some(function (e) { return e.type === 'signature'; }), required: true }
         ]
       },
       unknowns: [],
@@ -563,7 +564,9 @@
       meta: { attempt: attempt, provider: 'browser-demo-engine',
         faults_applied: [], feedback_addressed: (feedback || []).map(function (f) { return f.subject; }) }
     };
-    doc.checklist.complete = doc.checklist.items.every(function (i) { return i.done; });
+    doc.checklist.complete = doc.checklist.items.every(function (i) { return i.done || !i.required; });
+    doc.checklist.missing = doc.checklist.items.filter(function (i) { return i.required && !i.done; })
+      .map(function (i) { return i.item; });
 
     ordered.slice(0, 8).forEach(function (finding, index) {
       var play = PLAYBOOK[finding.kind] || PLAYBOOK.CONTRADICTION;
@@ -776,14 +779,22 @@
     var raw = { log: entry.log, tickets: entry.tickets, alerts: entry.alerts, inventory: entry.inventory };
     var steps = [];
     var runtime = makeRuntime(meta, raw);
-    var mark = 0;
+    var openStep = null;
+    var openMark = 0;
+    function closeOpen() {
+      if (!openStep) return;
+      var calls = runtime.records.slice(openMark);
+      openStep.tool_calls = calls;
+      openStep.tokens = calls.reduce(function (s, c) { return s + c.tokens; }, 0);
+      openStep = null;
+    }
     function step(agent, action, status, detail, data) {
-      var calls = runtime.records.slice(mark);
-      mark = runtime.records.length;
+      closeOpen();
       var item = { seq: steps.length + 1, agent: agent, action: action, status: status, detail: detail,
-        ms: 0, tokens: calls.reduce(function (s, c) { return s + c.tokens; }, 0),
-        tool_calls: calls, data: data || {} };
+        ms: 0, tokens: 0, tool_calls: [], data: data || {} };
       steps.push(item);
+      openStep = item;
+      openMark = runtime.records.length;
       return item;
     }
 
@@ -895,6 +906,7 @@
     return finish();
 
     function finish() {
+      closeOpen();
       var elapsed = Math.round((performance.now() - started) * 10) / 10;
       return {
         run_id: 'web-' + meta.scenario_id.toLowerCase(),
