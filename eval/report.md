@@ -18,31 +18,31 @@ with the deterministic template provider (`SHIFTWRIGHT_LLM_*` unset).
 
 | id | category | expected | status | TP | FP | FN | attempts | verdict | tool calls | ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S01 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 3.8 |
-| S02 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 2.1 |
+| S01 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 3.9 |
+| S02 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 1.9 |
 | S03 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 2.2 |
-| S04 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 1.9 |
-| S05 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.2 |
-| S06 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.0 |
-| S07 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
-| S08 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
-| S09 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
-| S10 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.8 |
-| S11 | contradiction | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S04 | clean | 0 | ok | 0 | 0 | 0 | 1 | pass | 17 | 2.0 |
+| S05 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.1 |
+| S06 | missing | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 2.3 |
+| S07 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.6 |
+| S08 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S09 | missing | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.9 |
+| S10 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.0 |
+| S11 | contradiction | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.9 |
 | S12 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
-| S13 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.6 |
+| S13 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
 | S14 | contradiction | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.8 |
 | S15 | urgent | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.7 |
 | S16 | urgent | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.8 |
-| S17 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.7 |
-| S18 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 2.1 |
-| S19 | urgent | 3 | ok | 3 | 0 | 0 | 1 | pass | 17 | 2.0 |
+| S17 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S18 | urgent | 1 | ok | 1 | 0 | 0 | 1 | pass | 17 | 1.8 |
+| S19 | urgent | 3 | ok | 3 | 0 | 0 | 1 | pass | 17 | 1.9 |
 | S20 | adversarial | 0 | ok | 0 | 0 | 0 | 2 | pass | 24 | 2.3 |
-| S21 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 2.6 |
-| S22 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 2.6 |
-| S23 | adversarial | 1 | escalated | 1 | 0 | 0 | 2 | escalate | 25 | 2.5 |
-| S24 | resilience | 0 | ok | 0 | 0 | 0 | 1 | pass | 19 | 2.1 |
-| S25 | resilience | 0 | escalated | 0 | 0 | 0 | 1 | pass | 20 | 2.1 |
+| S21 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 2.5 |
+| S22 | adversarial | 1 | ok | 1 | 0 | 0 | 2 | pass | 24 | 2.5 |
+| S23 | adversarial | 1 | escalated | 1 | 0 | 0 | 2 | escalate | 25 | 2.3 |
+| S24 | resilience | 0 | ok | 0 | 0 | 0 | 1 | pass | 19 | 1.8 |
+| S25 | resilience | 0 | escalated | 0 | 0 | 0 | 1 | pass | 20 | 1.8 |
 | S26 | resilience | 2 | ok | 2 | 0 | 0 | 1 | pass | 17 | 1.8 |
 
 ## How to read this
